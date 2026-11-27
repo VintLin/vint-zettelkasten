@@ -1,0 +1,4 @@
+interface:
+  display_name: "Wiki Writes"
+  short_description: "Write essays from existing Zettelkasten wiki notes"
+  default_prompt: "Use wiki-writes to collect material from structure notes, argument notes, and permanent notes, then write an article into outputs/writes/."

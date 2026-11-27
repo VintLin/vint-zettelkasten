@@ -83,6 +83,16 @@ def basename_link(target: str, label: Optional[str]) -> Tuple[str, str]:
     return cleaned, link_label
 
 
+def link_tail(line: str, match: "re.Match") -> str:
+    """Keep the provenance note that trails a References wikilink.
+
+    A line such as ``- from [[source]] — 该来源支撑的是取舍表述`` carries information the
+    link target alone cannot express, so normalization must not discard it.
+    """
+    tail = line[match.end() :].strip()
+    return f" {tail}" if tail else ""
+
+
 def normalize_wikilink_line(line: str) -> Optional[str]:
     stripped = line.strip()
     for prefix in DROP_PREFIXES:
@@ -93,7 +103,7 @@ def normalize_wikilink_line(line: str) -> Optional[str]:
         m = WIKILINK_RE.search(stripped)
         if m:
             target, label = basename_link(m.group(1), m.group(2))
-            return f"- from [[{target}|{label}]]"
+            return f"- from [[{target}|{label}]]{link_tail(stripped, m)}"
         code = CODE_PATH_RE.search(stripped)
         if code:
             basename = Path(code.group(1)).stem
@@ -104,7 +114,7 @@ def normalize_wikilink_line(line: str) -> Optional[str]:
             m = WIKILINK_RE.search(stripped)
             if m:
                 target, label = basename_link(m.group(1), m.group(2))
-                return f"- from [[{target}|{label}]]"
+                return f"- from [[{target}|{label}]]{link_tail(stripped, m)}"
             code = CODE_PATH_RE.search(stripped)
             if code:
                 basename = Path(code.group(1)).stem
@@ -116,7 +126,7 @@ def normalize_wikilink_line(line: str) -> Optional[str]:
             if m:
                 target = m.group(1).strip()
                 label = (m.group(2) or target).strip()
-                return f"- references [[{target}|{label}]]"
+                return f"- references [[{target}|{label}]]{link_tail(stripped, m)}"
     for prefix in URL_PREFIXES:
         marker = f"- {prefix}"
         if stripped.startswith(marker):
@@ -149,8 +159,11 @@ def normalize_wikilink_line(line: str) -> Optional[str]:
             return stripped
         target, label = basename_link(m.group(1), m.group(2))
         if stripped.startswith("- from [["):
-            return f"- from [[{target}|{label}]]"
-        return f"- references [[{m.group(1).strip()}|{(m.group(2) or m.group(1)).strip()}]]"
+            return f"- from [[{target}|{label}]]{link_tail(stripped, m)}"
+        return (
+            f"- references [[{m.group(1).strip()}|{(m.group(2) or m.group(1)).strip()}]]"
+            f"{link_tail(stripped, m)}"
+        )
     return None
 
 

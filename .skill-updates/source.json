@@ -1,0 +1,13 @@
+{
+  "name": "00_zettelkasten",
+  "source": "/Users/Vint/Repos/00_Obsidian/Wiki/.agents/skills",
+  "destination": "skills",
+  "status": "active",
+  "delete_removed": false,
+  "exclude": [
+    ".git",
+    ".DS_Store",
+    ".skill-updates"
+  ],
+  "notes": "Canonical source is the skill collection under /Users/Vint/Repos/00_Obsidian/Wiki/.agents/skills. Sync changes here to this repository before committing."
+}
