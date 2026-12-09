@@ -14,13 +14,7 @@
 
 A 6-stage Agent Skills collection for turning raw articles, book highlights, transcripts, and notes into reusable, structurally linked Zettelkasten Markdown knowledge bases.
 
-Instead of one monolithic `SKILL.md`, each stage lives in its own focused folder under [`skills/`](./skills) so source analysis, formal note writing, link auditing, and structural review never blur together.
-
-<p align="center">
-  <img src="./assets/readme/workflow.svg" width="100%" alt="6-stage Zettelkasten pipeline: source-analysis, wiki-generation, wiki-links, wiki-rank, wiki-review, wiki-writes">
-</p>
-
-## Included Skills
+## Overview
 
 | Stage | Skill | Responsibility | Primary Output |
 | :---: | :--- | :--- | :--- |
@@ -31,37 +25,32 @@ Instead of one monolithic `SKILL.md`, each stage lives in its own focused folder
 | **05** | [`wiki-review`](./skills/wiki-review/SKILL.md) | Review unresolved items and topic boundaries; decide update, create, merge, split, rename, or defer | Actionable structural decisions |
 | **06** | [`wiki-writes`](./skills/wiki-writes/SKILL.md) | Draft readable articles grounded in `structure-notes`, `argument-notes`, and `permanent-notes` | `outputs/writes/*.md` |
 
-## Install & Quick Start
+<p align="center">
+  <img src="./assets/readme/workflow.svg" width="100%" alt="6-stage Zettelkasten pipeline: source-analysis, wiki-generation, wiki-links, wiki-rank, wiki-review, wiki-writes">
+</p>
 
-### Install via CLI
+## Quick Start
+
+Install via CLI or sync `skills/` into an existing Obsidian vault:
 
 ```bash
 npx skills add VintLin/vint-zettelkasten
 ```
 
-### Or sync into an existing Obsidian vault
-
 ```bash
 git clone https://github.com/VintLin/vint-zettelkasten.git
 ```
 
-Sync only `skills/` into your vault, keeping `raw/`, `.cache/`, `wiki/`, `outputs/`, and `archive/` inside your knowledge base repository.
+Recommended workflow:
+1. Place one raw source file into `raw/` and run `source-analysis` → `.cache/<source-id>-analysis.md`.
+2. Run `wiki-generation` to write/update formal notes in `wiki/`, then `wiki-links` to repair deterministic link issues.
+3. Run `wiki-rank` and `wiki-review` when topic boundaries blur; run `wiki-writes` when drafting articles.
 
-### Recommended Flow
+## Architecture & Boundaries
 
-1. Place a single raw source file into `raw/`.
-2. Run `source-analysis` to produce `.cache/<source-id>-analysis.md`.
-3. Run `wiki-generation` to write/update formal notes in `wiki/`.
-4. Run `wiki-links` to audit and deterministically repair link structures.
-5. When boundaries blur, run `wiki-rank` then `wiki-review`.
-6. When publishing, run `wiki-writes` to draft articles from settled judgments.
-
-## Design Principles
-
-- Process one raw source file at a time so provenance and judgment boundaries stay sharp.
-- Always separate analysis (`.cache/`) from formal wiki writes (`wiki/`).
-- Links express structural reasoning relationships (`supports` / `next`), not loose keyword similarity.
-- Automate deterministic link fixes; keep semantic merges and splits under explicit review.
+- Each stage lives in its own focused folder under [`skills/`](./skills) so source analysis, formal note writing, link auditing, and structural review never blur together.
+- Process one raw source file at a time; links express structural reasoning (`supports` / `next`), not loose keyword similarity; semantic merges and splits stay under explicit review.
+- Keep `raw/`, `.cache/`, `wiki/`, `outputs/`, and `archive/` inside your own knowledge base repository.
 
 ## Star History
 

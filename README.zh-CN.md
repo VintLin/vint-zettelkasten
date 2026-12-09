@@ -14,13 +14,7 @@
 
 面向个人知识库的 6 阶段 Agent Skills 集合，用于把原始文章、读书摘录、会议记录与转录稿处理成可复用、可链接、可持续演化的 Zettelkasten Markdown 笔记。
 
-本仓库将技能按明确阶段拆放在 [`skills/`](./skills) 下，避免把资料分析、正式成文、链接修复与结构复审混在同一次操作里。
-
-<p align="center">
-  <img src="./assets/readme/workflow.svg" width="100%" alt="6 阶段知识库流水线：source-analysis、wiki-generation、wiki-links、wiki-rank、wiki-review、wiki-writes">
-</p>
-
-## 包含技能
+## 核心能力
 
 | 阶段 | 技能名称 | 核心职责 | 主要产出 |
 | :---: | :--- | :--- | :--- |
@@ -31,37 +25,32 @@
 | **05** | [`wiki-review`](./skills/wiki-review/SKILL.md) | 复审遗留项与主题边界，决定更新、新建、合并、拆分、重命名或延后 | 明确的结构调整动作 |
 | **06** | [`wiki-writes`](./skills/wiki-writes/SKILL.md) | 优先从 `structure-notes`、`argument-notes` 与 `permanent-notes` 取材成文 | `outputs/writes/*.md` |
 
-## 安装与使用
+<p align="center">
+  <img src="./assets/readme/workflow.svg" width="100%" alt="6 阶段知识库流水线：source-analysis、wiki-generation、wiki-links、wiki-rank、wiki-review、wiki-writes">
+</p>
 
-### 命令行安装
+## 快速开始
+
+命令行安装，或克隆后将 `skills/` 同步到现有 Obsidian 知识库：
 
 ```bash
 npx skills add VintLin/vint-zettelkasten
 ```
 
-### 或同步到现有 Obsidian 知识库
-
 ```bash
 git clone https://github.com/VintLin/vint-zettelkasten.git
 ```
 
-推荐仅同步 `skills/` 目录，让 `raw/`、`.cache/`、`wiki/`、`outputs/` 和 `archive/` 保持在你的知识库仓库内。
+推荐工作流：
+1. 将单份原始资料放入 `raw/`，运行 `source-analysis` 生成 `.cache/<source-id>-analysis.md`。
+2. 运行 `wiki-generation` 写入正式笔记，再用 `wiki-links` 执行确定性链接修复。
+3. 边界不清时依次运行 `wiki-rank` 与 `wiki-review`；需要成文时运行 `wiki-writes`。
 
-### 推荐工作流
+## 架构与边界
 
-1. 将单份待处理资料放入 `raw/`。
-2. 调用 `source-analysis` 生成 `.cache/<source-id>-analysis.md`。
-3. 调用 `wiki-generation` 写入或更新正式笔记。
-4. 调用 `wiki-links` 审计并执行确定性链接修复。
-5. 主题边界不清时，先用 `wiki-rank` 降秩，再用 `wiki-review` 决策结构动作。
-6. 需要写作输出时，调用 `wiki-writes` 从已沉淀判断取材成文。
-
-## 设计原则
-
-- 单份原始资料逐个处理，避免批量混合导致来源与判断边界模糊。
-- 先分析资料（`.cache/`），再写入正式笔记（`wiki/`）。
-- 链接表达结构推理关系，不只依赖关键词相似。
-- 自动修复仅覆盖确定性链接问题，语义合并与拆分保留给显式复审。
+- 6 个技能独立拆放在 [`skills/`](./skills) 下，确保资料分析（`.cache/`）、正式写作（`wiki/`）、链接审计与结构复审职责分离。
+- 单份原始资料逐个处理；链接表达结构推理关系（`supports` / `next`）；自动修复仅覆盖确定性链接问题，语义合并与拆分保留给显式复审。
+- 推荐仅同步 `skills/`，`raw/`、`.cache/`、`wiki/`、`outputs/` 与 `archive/` 留在知识库仓库内。
 
 ## Star History
 
