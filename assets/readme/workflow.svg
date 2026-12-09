@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 250" width="960" height="250">
+  <defs>
+    <style>
+      .t { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, sans-serif; }
+      .mono { font-family: "DM Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace; }
+      .title { font-size: 24px; font-weight: 800; font-style: italic; fill: #0F172A; }
+      .subtitle { font-size: 15.5px; font-weight: 500; font-style: italic; fill: #94A3B8; }
+      .badge { font-size: 11px; font-weight: 700; fill: #FFFFFF; }
+      .name { font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+      .sub { font-size: 11.5px; font-weight: 500; fill: #64748B; }
+    </style>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="959" height="249" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="44" y="48" class="t title">6 阶段知识库流水线</text>
+  <text x="274" y="48" class="t subtitle">每个技能只负责单一职责，避免分析、成文与审计混在一起</text>
+
+  <!-- 6 compact cards with ▶ arrows -->
+  <g transform="translate(36, 86)">
+    <rect width="132" height="122" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+    <rect x="14" y="14" width="44" height="20" rx="10" fill="#2563EB"/>
+    <text x="36" y="28" text-anchor="middle" class="mono badge">01</text>
+    <text x="14" y="60" class="mono name">source-analysis</text>
+    <text x="14" y="84" class="t sub">拆解单份原始资料</text>
+    <text x="14" y="102" class="t sub">输出 .cache 交接稿</text>
+  </g>
+  <polygon points="175,141 183,147 175,153" fill="#1E293B"/>
+
+  <g transform="translate(190, 86)">
+    <rect width="132" height="122" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
+    <rect x="14" y="14" width="44" height="20" rx="10" fill="#16A34A"/>
+    <text x="36" y="28" text-anchor="middle" class="mono badge">02</text>
+    <text x="14" y="60" class="mono name">wiki-generation</text>
+    <text x="14" y="84" class="t sub">写入永久/论点/</text>
+    <text x="14" y="102" class="t sub">参考与主题笔记</text>
+  </g>
+  <polygon points="329,141 337,147 329,153" fill="#1E293B"/>
+
+  <g transform="translate(344, 86)">
+    <rect width="132" height="122" rx="10" fill="#E0F7FA" stroke="#06B6D4" stroke-width="1.5"/>
+    <rect x="14" y="14" width="44" height="20" rx="10" fill="#06B6D4"/>
+    <text x="36" y="28" text-anchor="middle" class="mono badge">03</text>
+    <text x="14" y="60" class="mono name">wiki-links</text>
+    <text x="14" y="84" class="t sub">审计坏链、层级</text>
+    <text x="14" y="102" class="t sub">并做确定性修复</text>
+  </g>
+  <polygon points="483,141 491,147 483,153" fill="#1E293B"/>
+
+  <g transform="translate(498, 86)">
+    <rect width="132" height="122" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+    <rect x="14" y="14" width="44" height="20" rx="10" fill="#EA580C"/>
+    <text x="36" y="28" text-anchor="middle" class="mono badge">04</text>
+    <text x="14" y="60" class="mono name">wiki-rank</text>
+    <text x="14" y="84" class="t sub">主题概念降秩分析</text>
+    <text x="14" y="102" class="t sub">厘清相邻概念边界</text>
+  </g>
+  <polygon points="637,141 645,147 637,153" fill="#1E293B"/>
+
+  <g transform="translate(652, 86)">
+    <rect width="132" height="122" rx="10" fill="#FDF2F8" stroke="#EC4899" stroke-width="1.5"/>
+    <rect x="14" y="14" width="44" height="20" rx="10" fill="#EC4899"/>
+    <text x="36" y="28" text-anchor="middle" class="mono badge">05</text>
+    <text x="14" y="60" class="mono name">wiki-review</text>
+    <text x="14" y="84" class="t sub">复审遗留项并定</text>
+    <text x="14" y="102" class="t sub">合并/拆分/重命名</text>
+  </g>
+  <polygon points="791,141 799,147 791,153" fill="#1E293B"/>
+
+  <g transform="translate(806, 86)">
+    <rect width="118" height="122" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+    <rect x="14" y="14" width="44" height="20" rx="10" fill="#2563EB"/>
+    <text x="36" y="28" text-anchor="middle" class="mono badge">06</text>
+    <text x="14" y="60" class="mono name">wiki-writes</text>
+    <text x="14" y="84" class="t sub">从结构笔记取材</text>
+    <text x="14" y="102" class="t sub">输出可读文章稿</text>
+  </g>
+</svg>

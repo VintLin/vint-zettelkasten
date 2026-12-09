@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340">
+  <defs>
+    <style>
+      .t { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, sans-serif; }
+      .mono { font-family: "DM Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace; }
+      .pill-txt { font-size: 11.5px; font-weight: 700; fill: #FFFFFF; letter-spacing: 0.4px; }
+      .hero-title { font-size: 32px; font-weight: 800; font-style: italic; fill: #0F172A; }
+      .hero-sub { font-size: 15px; font-weight: 500; fill: #475569; }
+      .chip { font-size: 12px; font-weight: 700; }
+      .cmd { font-size: 12px; font-weight: 600; fill: #0F172A; }
+      .node-t { font-size: 12px; font-weight: 700; fill: #0F172A; }
+      .node-s { font-size: 10.5px; font-weight: 500; fill: #64748B; }
+      .icon { stroke: #1E293B; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16A34A"/>
+    </marker>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="959" height="339" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Left Column -->
+  <g transform="translate(48, 44)">
+    <rect x="0" y="0" width="164" height="24" rx="12" fill="#2563EB"/>
+    <text x="82" y="16" text-anchor="middle" class="mono pill-txt">AGENT SKILLS · 6 STAGES</text>
+
+    <text x="0" y="70" class="t hero-title">vint-zettelkasten</text>
+    <text x="0" y="106" class="t hero-sub">把原始文章、摘录与转录稿拆解为可链接、可演化的</text>
+    <text x="0" y="130" class="t hero-sub">Zettelkasten 个人知识库工作流（6 个独立阶段技能）。</text>
+
+    <rect x="0"   y="156" width="114" height="30" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.4"/>
+    <text x="57"  y="176" text-anchor="middle" class="t chip" style="fill:#1E40AF;">单源逐件分析</text>
+
+    <rect x="126" y="156" width="114" height="30" rx="8" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.4"/>
+    <text x="183" y="176" text-anchor="middle" class="t chip" style="fill:#166534;">结构关系链接</text>
+
+    <rect x="252" y="156" width="124" height="30" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.4"/>
+    <text x="314" y="176" text-anchor="middle" class="t chip" style="fill:#9A3412;">降秩复审与成文</text>
+
+    <rect x="0" y="204" width="402" height="40" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+    <text x="16" y="229" class="mono cmd">$ npx skills add VintLin/vint-zettelkasten</text>
+  </g>
+
+  <!-- Right Column: Mini Zettelkasten Knowledge Graph -->
+  <g transform="translate(524, 38)">
+    <rect width="388" height="264" rx="12" fill="#F8FAFC" stroke="#1E293B" stroke-width="1.6"/>
+
+    <!-- Top: raw -> source-analysis -->
+    <rect x="22" y="24" width="136" height="48" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+    <text x="90" y="45" text-anchor="middle" class="mono node-t">raw/ 原始资料</text>
+    <text x="90" y="61" text-anchor="middle" class="t node-s">文章 · 摘录 · 转录</text>
+
+    <line x1="162" y1="48" x2="212" y2="48" stroke="#2563EB" stroke-width="1.7" stroke-dasharray="5 3" marker-end="url(#arr-blue)"/>
+
+    <rect x="220" y="24" width="146" height="48" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+    <text x="293" y="45" text-anchor="middle" class="mono node-t" style="fill:#1E40AF;">source-analysis</text>
+    <text x="293" y="61" text-anchor="middle" class="t node-s">生成 .cache 交接稿</text>
+
+    <!-- Down arrow -->
+    <line x1="293" y1="76" x2="293" y2="108" stroke="#2563EB" stroke-width="1.7" stroke-dasharray="5 3" marker-end="url(#arr-blue)"/>
+
+    <!-- Middle: 3 Wiki Note Types -->
+    <rect x="22"  y="114" width="106" height="58" rx="8" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
+    <text x="75"  y="138" text-anchor="middle" class="t node-t" style="fill:#166534;">永久笔记</text>
+    <text x="75"  y="156" text-anchor="middle" class="t node-s">可复用判断</text>
+
+    <rect x="141" y="114" width="106" height="58" rx="8" fill="#E0F7FA" stroke="#06B6D4" stroke-width="1.5"/>
+    <text x="194" y="138" text-anchor="middle" class="t node-t" style="fill:#155E75;">论点笔记</text>
+    <text x="194" y="156" text-anchor="middle" class="t node-s">推理链组织</text>
+
+    <rect x="260" y="114" width="106" height="58" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="313" y="138" text-anchor="middle" class="t node-t" style="fill:#9A3412;">参考 / 主题</text>
+    <text x="313" y="156" text-anchor="middle" class="t node-s">来源与入口</text>
+
+    <!-- Bottom: Audit & Write bar -->
+    <line x1="194" y1="176" x2="194" y2="202" stroke="#16A34A" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arr-green)"/>
+    <rect x="22" y="208" width="344" height="38" rx="8" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.5"/>
+    <text x="194" y="231" text-anchor="middle" class="mono node-t" style="fill:#166534;">wiki-links · wiki-rank · wiki-review → wiki-writes</text>
+  </g>
+</svg>
