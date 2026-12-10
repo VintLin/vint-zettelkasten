@@ -1,83 +1,156 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">vint-zettelkasten: 6-Stage Zettelkasten Agent Skills</title>
+  <desc id="svg-desc">Six-stage Agent Skills suite for converting raw sources into linked Zettelkasten Markdown knowledge bases.</desc>
   <defs>
-    <style>
-      .t { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, sans-serif; }
-      .mono { font-family: "DM Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace; }
-      .pill-txt { font-size: 11.5px; font-weight: 700; fill: #FFFFFF; letter-spacing: 0.4px; }
-      .hero-title { font-size: 32px; font-weight: 800; font-style: italic; fill: #0F172A; }
-      .hero-sub { font-size: 15px; font-weight: 500; fill: #475569; }
-      .chip { font-size: 12px; font-weight: 700; }
-      .cmd { font-size: 12px; font-weight: 600; fill: #0F172A; }
-      .node-t { font-size: 12px; font-weight: 700; fill: #0F172A; }
-      .node-s { font-size: 10.5px; font-weight: 500; fill: #64748B; }
-      .icon { stroke: #1E293B; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-    </style>
-    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    <pattern id="dot-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.85" fill="var(--grid-dot)" />
+    </pattern>
+    <filter id="tactile-shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#09090B" flood-opacity="0.05" />
+    </filter>
+    <marker id="arrow-neutral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--connector)" />
     </marker>
-    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16A34A"/>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--blue-stroke)" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--amber-stroke)" />
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--emerald-stroke)" />
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--rose-stroke)" />
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--violet-stroke)" />
     </marker>
   </defs>
+  <style>
+    :root {
+      --canvas: #FFFFFF; --canvas-border: rgba(9, 9, 11, 0.09);
+      --surface: #FFFFFF; --surface-subtle: #F4F4F2; --surface-muted: #ECECE8;
+      --grid-dot: rgba(24, 24, 27, 0.075); --bevel-top: rgba(255, 255, 255, 0.65);
+      --ink: #09090B; --body: #5C5C66; --muted: #71717A; --subtle: #A1A1AA;
+      --marker: #FFD43B; --marker-ink: #09090B;
+      --border: rgba(9, 9, 11, 0.09); --border-strong: rgba(9, 9, 11, 0.17); --connector: #5C5C66;
+      --hl-hi: #232327; --hl-edge: #A4A4AC; --hl-mid: #C3C3C9; --hl-lo: #E0E0E4; --hl-plate: #FFFFFF;
+      --blue-fill: #EFF6FF; --blue-strong: #DBEAFE; --blue-stroke: #60A5FA; --blue-solid: #2563EB; --blue-text: #1D4ED8;
+      --amber-fill: #FFFBEB; --amber-strong: #FEF3C7; --amber-stroke: #F59E0B; --amber-solid: #D97706; --amber-text: #B45309;
+      --emerald-fill: #ECFDF5; --emerald-strong: #D1FAE5; --emerald-stroke: #34D399; --emerald-solid: #059669; --emerald-text: #047857;
+      --rose-fill: #FFF1F2; --rose-strong: #FFE4E6; --rose-stroke: #FB7185; --rose-solid: #E11D48; --rose-text: #BE123C;
+      --violet-fill: #F5F3FF; --violet-strong: #EDE9FE; --violet-stroke: #A78BFA; --violet-solid: #7C3AED; --violet-text: #6D28D9;
+      --on-solid: #FFFFFF;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --canvas: #050505; --canvas-border: rgba(255, 255, 255, 0.09);
+        --surface: #1B1B20; --surface-subtle: #232329; --surface-muted: #2A2A32;
+        --grid-dot: rgba(255, 255, 255, 0.08); --bevel-top: rgba(255, 255, 255, 0.07);
+        --ink: #F4F4F5; --body: #B4B4BC; --muted: #82828C; --subtle: #52525B;
+        --marker: #FFD43B; --marker-ink: #18181B;
+        --border: rgba(255, 255, 255, 0.12); --border-strong: rgba(255, 255, 255, 0.22); --connector: #A1A1AA;
+        --hl-hi: #D8DEE9; --hl-edge: #737782; --hl-mid: #50535C; --hl-lo: #383A42; --hl-plate: #1B1B20;
+        --blue-fill: rgba(96, 165, 250, 0.16); --blue-strong: rgba(96, 165, 250, 0.24); --blue-stroke: #60A5FA; --blue-solid: #3B82F6; --blue-text: #93C5FD;
+        --amber-fill: rgba(251, 146, 60, 0.16); --amber-strong: rgba(251, 146, 60, 0.24); --amber-stroke: #FB923C; --amber-solid: #F97316; --amber-text: #FDBA74;
+        --emerald-fill: rgba(52, 211, 153, 0.15); --emerald-strong: rgba(52, 211, 153, 0.23); --emerald-stroke: #34D399; --emerald-solid: #10B981; --emerald-text: #6EE7B7;
+        --rose-fill: rgba(251, 113, 133, 0.16); --rose-strong: rgba(251, 113, 133, 0.24); --rose-stroke: #FB7185; --rose-solid: #F43F5E; --rose-text: #FDA4AF;
+        --violet-fill: rgba(167, 139, 250, 0.16); --violet-strong: rgba(167, 139, 250, 0.24); --violet-stroke: #A78BFA; --violet-solid: #8B5CF6; --violet-text: #C4B5FD;
+      }
+    }
+    svg[data-theme="dark"] {
+      --canvas: #050505; --canvas-border: rgba(255, 255, 255, 0.09);
+      --surface: #1B1B20; --surface-subtle: #232329; --surface-muted: #2A2A32;
+      --grid-dot: rgba(255, 255, 255, 0.08); --bevel-top: rgba(255, 255, 255, 0.07);
+      --ink: #F4F4F5; --body: #B4B4BC; --muted: #82828C; --subtle: #52525B;
+      --marker: #FFD43B; --marker-ink: #18181B;
+      --border: rgba(255, 255, 255, 0.12); --border-strong: rgba(255, 255, 255, 0.22); --connector: #A1A1AA;
+      --hl-hi: #D8DEE9; --hl-edge: #737782; --hl-mid: #50535C; --hl-lo: #383A42; --hl-plate: #1B1B20;
+      --blue-fill: rgba(96, 165, 250, 0.16); --blue-strong: rgba(96, 165, 250, 0.24); --blue-stroke: #60A5FA; --blue-solid: #3B82F6; --blue-text: #93C5FD;
+      --amber-fill: rgba(251, 146, 60, 0.16); --amber-strong: rgba(251, 146, 60, 0.24); --amber-stroke: #FB923C; --amber-solid: #F97316; --amber-text: #FDBA74;
+      --emerald-fill: rgba(52, 211, 153, 0.15); --emerald-strong: rgba(52, 211, 153, 0.23); --emerald-stroke: #34D399; --emerald-solid: #10B981; --emerald-text: #6EE7B7;
+      --rose-fill: rgba(251, 113, 133, 0.16); --rose-strong: rgba(251, 113, 133, 0.24); --rose-stroke: #FB7185; --rose-solid: #F43F5E; --rose-text: #FDA4AF;
+      --violet-fill: rgba(167, 139, 250, 0.16); --violet-strong: rgba(167, 139, 250, 0.24); --violet-stroke: #A78BFA; --violet-solid: #8B5CF6; --violet-text: #C4B5FD;
+    }
+    svg, text { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-synthesis: none; }
+    text { font-family: "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-weight: 400; }
+    .t-display { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; fill: var(--ink); }
+    .t-title { font-size: 17px; font-weight: 500; letter-spacing: -0.01em; fill: var(--ink); }
+    .t-heading { font-size: 14px; font-weight: 500; letter-spacing: -0.01em; fill: var(--ink); }
+    .t-body { font-size: 13px; font-weight: 400; fill: var(--body); }
+    .t-sub { font-size: 12.5px; font-weight: 400; fill: var(--muted); }
+    .t-pill { font-size: 12.5px; font-weight: 500; fill: var(--on-solid); }
+    .t-tag { font-size: 11px; font-weight: 500; letter-spacing: 0.01em; fill: var(--body); }
+    .t-mono { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 12.5px; font-weight: 400; letter-spacing: 0.02em; fill: var(--muted); }
+    .t-mono-ink { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 12.5px; font-weight: 400; letter-spacing: 0.02em; fill: var(--ink); }
+    .t-mono-tag { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 11px; font-weight: 400; letter-spacing: 0.02em; fill: var(--muted); }
+    .t-mono-lg { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 15px; font-weight: 400; fill: var(--ink); }
+    .t-marker { font-size: 13px; font-weight: 400; fill: var(--marker-ink); }
+    /* 1:1 vintlin.com .ds-marker two-pass hand-drawn highlighter stroke */
+    .ds-marker-path { fill: none; stroke: var(--marker); }
+    .c-ink { fill: var(--ink); } .c-body { fill: var(--body); } .c-muted { fill: var(--muted); }
+    .c-blue { fill: var(--blue-text); } .c-amber { fill: var(--amber-text); } .c-emerald { fill: var(--emerald-text); } .c-rose { fill: var(--rose-text); } .c-violet { fill: var(--violet-text); }
+    .card { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1; filter: url(#tactile-shadow); }
+    .card-subtle { fill: var(--surface-subtle); stroke: var(--border); stroke-width: 1; }
+    .conn { fill: none; stroke: var(--connector); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; }
+    .conn-dash { fill: none; stroke: var(--connector); stroke-width: 1.15; stroke-dasharray: 5 4; stroke-linecap: round; stroke-linejoin: round; }
+    .chevron { fill: none; stroke: var(--connector); stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
+    .hl-hi { fill: none; stroke: var(--hl-hi); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .hl-edge { fill: none; stroke: var(--hl-edge); stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .hl-mid { fill: none; stroke: var(--hl-mid); stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .hl-lo { fill: none; stroke: var(--hl-lo); stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .hl-plate { fill: var(--hl-plate); stroke: var(--hl-edge); stroke-width: 0.9; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    /* 1:1 @lucasmarkes/hairline 3D isometric classes */
+    .hl-sil { fill: var(--hl-plate); stroke: var(--hl-edge); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-hi-plate { fill: var(--hl-plate); stroke: var(--hl-hi); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-lo-plate { fill: var(--hl-plate); stroke: var(--hl-lo); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-crease { fill: none; stroke: var(--hl-mid); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-edge-line { fill: none; stroke: var(--hl-edge); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-hi-line { fill: none; stroke: var(--hl-hi); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-lo-line { fill: none; stroke: var(--hl-lo); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  </style>
+  <rect x="0.5" y="0.5" width="959" height="339" rx="14" fill="var(--canvas)" stroke="var(--canvas-border)" stroke-width="1" />
+  <rect x="1" y="1" width="958" height="338" rx="13.5" fill="url(#dot-grid)" />
+  <g>
+    <rect x="48" y="48" width="204" height="26" rx="13" fill="var(--amber-fill)" stroke="none" />
+    <text x="150" y="65" text-anchor="middle" class="t-mono-tag c-amber">AGENT SKILLS · 6 STAGES</text>
 
-  <rect x="0.5" y="0.5" width="959" height="339" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="48" y="114" class="t-display">vint-zettelkasten</text>
+    <text x="48" y="144" class="t-body">Raw sources to linked Zettelkasten Markdown.</text>
 
-  <!-- Left Column -->
-  <g transform="translate(48, 44)">
-    <rect x="0" y="0" width="164" height="24" rx="12" fill="#2563EB"/>
-    <text x="82" y="16" text-anchor="middle" class="mono pill-txt">AGENT SKILLS · 6 STAGES</text>
+    <rect x="48" y="176" width="92" height="30" rx="15" fill="var(--blue-fill)" stroke="none" />
+    <text x="94" y="195" text-anchor="middle" class="t-tag c-blue">6 Stages</text>
+    <rect x="150" y="176" width="110" height="30" rx="15" fill="var(--emerald-fill)" stroke="none" />
+    <text x="205" y="195" text-anchor="middle" class="t-tag c-emerald">Obsidian MD</text>
+    <rect x="270" y="176" width="106" height="30" rx="15" fill="var(--amber-fill)" stroke="none" />
+    <text x="323" y="195" text-anchor="middle" class="t-tag c-amber">Strict Links</text>
 
-    <text x="0" y="70" class="t hero-title">vint-zettelkasten</text>
-    <text x="0" y="106" class="t hero-sub">把原始文章、摘录与转录稿拆解为可链接、可演化的</text>
-    <text x="0" y="130" class="t hero-sub">Zettelkasten 个人知识库工作流（6 个独立阶段技能）。</text>
-
-    <rect x="0"   y="156" width="114" height="30" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.4"/>
-    <text x="57"  y="176" text-anchor="middle" class="t chip" style="fill:#1E40AF;">单源逐件分析</text>
-
-    <rect x="126" y="156" width="114" height="30" rx="8" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.4"/>
-    <text x="183" y="176" text-anchor="middle" class="t chip" style="fill:#166534;">结构关系链接</text>
-
-    <rect x="252" y="156" width="124" height="30" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.4"/>
-    <text x="314" y="176" text-anchor="middle" class="t chip" style="fill:#9A3412;">降秩复审与成文</text>
-
-    <rect x="0" y="204" width="402" height="40" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
-    <text x="16" y="229" class="mono cmd">$ npx skills add VintLin/vint-zettelkasten</text>
+    <g transform="translate(48, 238)">
+      <rect x="0" y="0" width="408" height="44" rx="12" class="card" />
+      <text x="20" y="27" class="t-mono">$</text>
+      <text x="38" y="27" class="t-mono-ink">npx skills add VintLin/vint-zettelkasten</text>
+    </g>
   </g>
 
-  <!-- Right Column: Mini Zettelkasten Knowledge Graph -->
-  <g transform="translate(524, 38)">
-    <rect width="388" height="264" rx="12" fill="#F8FAFC" stroke="#1E293B" stroke-width="1.6"/>
-
-    <!-- Top: raw -> source-analysis -->
-    <rect x="22" y="24" width="136" height="48" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
-    <text x="90" y="45" text-anchor="middle" class="mono node-t">raw/ 原始资料</text>
-    <text x="90" y="61" text-anchor="middle" class="t node-s">文章 · 摘录 · 转录</text>
-
-    <line x1="162" y1="48" x2="212" y2="48" stroke="#2563EB" stroke-width="1.7" stroke-dasharray="5 3" marker-end="url(#arr-blue)"/>
-
-    <rect x="220" y="24" width="146" height="48" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
-    <text x="293" y="45" text-anchor="middle" class="mono node-t" style="fill:#1E40AF;">source-analysis</text>
-    <text x="293" y="61" text-anchor="middle" class="t node-s">生成 .cache 交接稿</text>
-
-    <!-- Down arrow -->
-    <line x1="293" y1="76" x2="293" y2="108" stroke="#2563EB" stroke-width="1.7" stroke-dasharray="5 3" marker-end="url(#arr-blue)"/>
-
-    <!-- Middle: 3 Wiki Note Types -->
-    <rect x="22"  y="114" width="106" height="58" rx="8" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
-    <text x="75"  y="138" text-anchor="middle" class="t node-t" style="fill:#166534;">永久笔记</text>
-    <text x="75"  y="156" text-anchor="middle" class="t node-s">可复用判断</text>
-
-    <rect x="141" y="114" width="106" height="58" rx="8" fill="#E0F7FA" stroke="#06B6D4" stroke-width="1.5"/>
-    <text x="194" y="138" text-anchor="middle" class="t node-t" style="fill:#155E75;">论点笔记</text>
-    <text x="194" y="156" text-anchor="middle" class="t node-s">推理链组织</text>
-
-    <rect x="260" y="114" width="106" height="58" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
-    <text x="313" y="138" text-anchor="middle" class="t node-t" style="fill:#9A3412;">参考 / 主题</text>
-    <text x="313" y="156" text-anchor="middle" class="t node-s">来源与入口</text>
-
-    <!-- Bottom: Audit & Write bar -->
-    <line x1="194" y1="176" x2="194" y2="202" stroke="#16A34A" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arr-green)"/>
-    <rect x="22" y="208" width="344" height="38" rx="8" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.5"/>
-    <text x="194" y="231" text-anchor="middle" class="mono node-t" style="fill:#166534;">wiki-links · wiki-rank · wiki-review → wiki-writes</text>
+  <g transform="translate(488, 28)">
+    <rect x="0" y="0" width="428" height="284" rx="14" class="card" />
+    <g data-hairline-component="deck">
+<path d="M104.07 155.35L105.21 152.98L107.82 150.89L191.12 103.24L194.95 101.64L199.61 100.69L204.66 100.48L209.6 101.02L213.94 102.28L318.19 144.26L321.51 146.1L323.49 148.34L323.93 150.76L323.93 170.66L322.79 173.03L320.18 175.11L236.88 222.77L233.05 224.36L228.39 225.32L223.34 225.53L218.4 224.98L214.06 223.73L109.81 181.74L106.49 179.91L104.51 177.67L104.07 175.24Z" class="hl-sil" />
+<path d="M323.93 150.76L322.79 153.13L320.18 155.22L236.88 202.87L233.05 204.47L228.39 205.42L223.34 205.63L218.4 205.08L214.06 203.83L109.81 161.84L106.49 160.01L104.51 157.77" class="hl-crease" />
+<path d="M196.53 72.91L196.76 72.43L197.28 72.02L198.05 71.7L198.98 71.51L199.99 71.46L200.98 71.57L201.85 71.82L301.13 111.81L301.79 112.18L302.19 112.63L302.28 113.11L302.28 152.9L302.05 153.38L301.53 153.79L300.76 154.11L299.83 154.3L298.82 154.35L297.83 154.24L296.96 153.99L197.68 114L197.02 113.63L196.62 113.18L196.53 112.7Z" class="hl-sil" />
+<path d="M302.28 113.11L302.05 113.58L301.53 114L301.53 114L300.76 114.32L299.83 114.51L298.82 114.55L297.83 114.44L296.96 114.19L197.68 74.21L197.02 73.84L196.62 73.39" class="hl-crease" />
+<path d="M179.87 82.44L180.1 81.96L180.62 81.55L181.39 81.23L182.32 81.04L183.33 80.99L184.32 81.1L185.19 81.35L284.47 121.34L285.13 121.71L285.53 122.16L285.62 122.64L285.62 162.43L285.39 162.91L284.87 163.32L284.1 163.64L283.17 163.83L282.16 163.88L281.17 163.77L280.3 163.52L181.02 123.53L180.36 123.16L179.96 122.71L179.87 122.23Z" class="hl-sil" />
+<path d="M285.62 122.64L285.39 123.11L284.87 123.53L284.87 123.53L284.1 123.85L283.17 124.04L282.16 124.08L281.17 123.97L280.3 123.72L181.02 83.74L180.36 83.37L179.96 82.92" class="hl-crease" />
+<path d="M163.21 91.97L163.44 91.49L163.96 91.08L164.73 90.76L165.66 90.57L166.67 90.53L167.66 90.63L168.53 90.89L267.8 130.87L268.47 131.24L268.87 131.69L268.95 132.17L268.95 171.96L268.73 172.44L268.2 172.86L267.44 173.17L266.51 173.37L265.5 173.41L264.51 173.3L263.64 173.05L164.36 133.06L163.7 132.69L163.3 132.25L163.21 131.76Z" class="hl-sil" />
+<path d="M268.95 132.17L268.73 132.65L268.2 133.06L268.2 133.06L267.44 133.38L266.51 133.57L265.5 133.61L264.51 133.51L263.64 133.25L164.36 93.27L163.7 92.9L163.3 92.45" class="hl-crease" />
+<path d="M146.55 87.29L146.78 86.81L147.3 86.4L148.06 86.08L149 85.89L150.01 85.84L151 85.95L151.86 86.2L251.14 126.19L251.81 126.56L252.21 127.01L252.29 127.49L252.29 181.5L252.07 181.97L251.54 182.39L250.78 182.71L249.85 182.9L248.84 182.94L247.85 182.83L246.98 182.58L147.7 142.59L147.03 142.22L146.64 141.78L146.55 141.29Z" class="hl-hi-plate" />
+<path d="M251.54 128.38L250.78 128.7L249.85 128.89L248.84 128.93L247.85 128.82L246.98 128.57L147.7 88.59L147.03 88.22L146.64 87.77L146.55 87.29L146.78 86.81L147.3 86.4L147.3 86.4L148.06 86.08L149 85.89L150.01 85.84L151 85.95L151.86 86.2L251.14 126.19L251.81 126.56L252.21 127.01L252.29 127.49L252.07 127.96L251.54 128.38Z" fill="var(--amber-fill)" stroke="none" />
+<path d="M252.29 127.49L252.07 127.96L251.54 128.38L251.54 128.38L250.78 128.7L249.85 128.89L248.84 128.93L247.85 128.82L246.98 128.57L147.7 88.59L147.03 88.22L146.64 87.77" class="hl-crease" />
+<path d="M129.89 111.03L130.12 110.56L130.64 110.14L131.4 109.82L132.34 109.63L133.35 109.59L134.33 109.7L135.2 109.95L234.48 149.93L235.15 150.3L235.54 150.75L235.63 151.23L235.63 191.03L235.4 191.5L234.88 191.92L234.12 192.24L233.18 192.43L232.17 192.47L231.19 192.36L230.32 192.11L131.04 152.12L130.37 151.76L129.98 151.31L129.89 150.82Z" class="hl-sil" />
+<path d="M235.63 151.23L235.4 151.71L234.88 152.12L234.88 152.12L234.12 152.44L233.18 152.63L232.17 152.68L231.19 152.57L230.32 152.32L131.04 112.33L130.37 111.96L129.98 111.51" class="hl-crease" />
+</g>
+    <text x="20" y="266" class="t-mono-tag">INDEX CARD TRAY · 6 STAGES</text>
+    <text x="408" y="266" text-anchor="end" class="t-mono-tag">OBSIDIAN MARKDOWN</text>
   </g>
 </svg>
