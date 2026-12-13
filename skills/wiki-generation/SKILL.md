@@ -1,6 +1,6 @@
 ---
 name: wiki-generation
-description: Use when Codex needs to turn one `.cache/<source-id>-analysis.md` handoff into canonical Zettelkasten wiki notes, processing reports, and archive state across permanent, reference, argument, and structure note layers.
+description: Compile one `.cache/<source-id>-analysis.md` handoff into canonical Zettelkasten wiki notes, processing reports, and archive state across permanent, reference, argument, and structure layers. Use when turning a source-analysis handoff into formal wiki notes.
 ---
 
 # Wiki Generation

@@ -1,6 +1,6 @@
 ---
 name: source-analysis
-description: Use when Codex needs to analyze exactly one raw source file from a Zettelkasten wiki workflow and produce a `.cache/<source-id>-analysis.md` handoff for later formal note generation, without writing canonical wiki notes.
+description: Analyze one raw source file in a Zettelkasten wiki workflow and produce a `.cache/<source-id>-analysis.md` handoff for later note generation without writing canonical wiki notes. Use when extracting reusable claims, evidence, and fit signals from a single raw source.
 ---
 
 # Source Analysis

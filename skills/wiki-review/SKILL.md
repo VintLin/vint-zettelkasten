@@ -1,6 +1,6 @@
 ---
 name: wiki-review
-description: Use when Codex needs to review unresolved `wiki-generation` items, theme concepts, argument boundaries, parent-question fit, entrance-note shape, missing reference notes, weak evidence, or synthesis opportunities and convert them into concrete next actions.
+description: Review unresolved `wiki-generation` items, theme concepts, argument boundaries, parent-question fit, missing reference notes, weak evidence, or synthesis opportunities and convert them into concrete next actions. Use when resolving processing review blocks or auditing wiki structure.
 ---
 
 # Wiki Review

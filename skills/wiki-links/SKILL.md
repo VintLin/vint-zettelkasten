@@ -1,6 +1,6 @@
 ---
 name: wiki-links
-description: Use when Codex needs to audit or deterministically repair Zettelkasten wiki link integrity, broken wikilinks, `supports` / `next` chains, permanent-note reachability, layer rules, or canonical `Links` / `References` blocks.
+description: Audit or deterministically repair Zettelkasten wiki link integrity, broken wikilinks, `supports` / `next` chains, permanent-note reachability, layer rules, and canonical `Links` / `References` blocks. Use when checking or fixing wiki link health.
 ---
 
 # Wiki Links
@@ -28,42 +28,42 @@ Use this skill for repository link maintenance. It covers deterministic audits a
 
 ## Commands
 
-Audit the whole wiki:
+Audit the whole wiki (run scripts from this skill's directory against the vault root):
 
 ```bash
-python3 .agents/skills/wiki-links/scripts/audit_argument_links.py
+python3 scripts/audit_argument_links.py
 ```
 
 Audit selected argument notes:
 
 ```bash
-python3 .agents/skills/wiki-links/scripts/audit_argument_links.py \
+python3 scripts/audit_argument_links.py \
   wiki/argument-notes/20260414-如何构建长期有效的学习系统.md
 ```
 
 Sync argument-derived `supports` / `next`:
 
 ```bash
-python3 .agents/skills/wiki-links/scripts/sync_argument_links.py --apply
+python3 scripts/sync_argument_links.py --apply
 ```
 
 Sync selected arguments and prune disallowed residue:
 
 ```bash
-python3 .agents/skills/wiki-links/scripts/sync_argument_links.py --apply --prune-disallowed \
+python3 scripts/sync_argument_links.py --apply --prune-disallowed \
   wiki/argument-notes/20260414-如何构建长期有效的学习系统.md
 ```
 
 Clean permanent-note `Links` blocks without changing chain order:
 
 ```bash
-python3 .agents/skills/wiki-links/scripts/clean_permanent_links.py --apply
+python3 scripts/clean_permanent_links.py --apply
 ```
 
 Normalize permanent-note and reference-note structural residue:
 
 ```bash
-python3 .agents/skills/wiki-links/scripts/normalize_permanent_references.py --apply
+python3 scripts/normalize_permanent_references.py --apply
 ```
 
 ## Boundaries

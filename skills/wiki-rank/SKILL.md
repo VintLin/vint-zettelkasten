@@ -1,6 +1,6 @@
 ---
 name: wiki-rank
-description: Use when Codex needs to reduce one theme, domain concept, or proposed parent-question concept to irreducible generators before deciding theme boundaries, argument scope, adjacent-concept differences, merges, splits, renames, or concept-level review.
+description: Reduce one theme, domain concept, or proposed parent-question concept to irreducible generators before deciding theme boundaries, argument scope, merges, splits, or renames. Use when a concept boundary or parent question is unclear.
 ---
 
 # Wiki Rank
